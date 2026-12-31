@@ -1,0 +1,26 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": { "major": 3, "minor": 23, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "clang",
+            "displayName": "Visual Studio 17 2022 (ClangCL, standalone LLVM)",
+            "description": "Default toolchain: clang-cl/lld-link via the standalone LLVM package instead of cl.exe/link.exe. Requires the standalone LLVM package (not just VS's bundled ClangCL component) at C:/Program Files/LLVM -- the VS-bundled clang version alone produces a noticeably larger fenris-stub.exe (4,608B here vs 5,120B under MSVC).",
+            "generator": "Visual Studio 17 2022",
+            "architecture": { "value": "x64", "strategy": "set" },
+            "toolset": { "value": "ClangCL", "strategy": "set" },
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_VS_GLOBALS": "LLVMInstallDir=C:/Program Files/LLVM;LLVMToolsVersion=22"
+            }
+        },
+        {
+            "name": "msvc",
+            "displayName": "Visual Studio 17 2022 (MSVC, fallback)",
+            "description": "The previous default toolchain (cl.exe/link.exe), kept as an explicit fallback for comparison or if clang-cl/LLVM isn't available. fenris-stub.exe is 512B larger than the clang build.",
+            "generator": "Visual Studio 17 2022",
+            "architecture": { "value": "x64", "strategy": "set" },
+            "binaryDir": "${sourceDir}/build-msvc"
+        }
+    ]
+}
